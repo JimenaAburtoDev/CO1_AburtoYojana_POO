@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+			  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+			  xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+    http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+			  name="producto"
+			  pageWidth="595"
+			  pageHeight="842"
+			  columnWidth="555"
+			  leftMargin="20"
+			  rightMargin="20"
+			  topMargin="20"
+			  bottomMargin="20">
+
+	<!-- Consulta -->
+	<queryString>
+		<![CDATA[
+            SELECT id, nombre, categoria, precio, stock
+            FROM producto
+            ORDER BY id
+        ]]>
+	</queryString>
+
+	<!-- Campos -->
+	<field name="id" class="java.lang.Integer"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="categoria" class="java.lang.String"/>
+	<field name="precio" class="java.math.BigDecimal"/>
+	<field name="stock" class="java.lang.Integer"/>
+
+	<!-- Título -->
+	<title>
+		<band height="50">
+			<staticText>
+				<reportElement x="0" y="10" width="555" height="30"/>
+				<textElement textAlignment="Center">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE PRODUCTOS]]></text>
+			</staticText>
+		</band>
+	</title>
+
+	<!-- Encabezados -->
+	<columnHeader>
+		<band height="25">
+
+			<staticText>
+				<reportElement x="0" y="0" width="50" height="20"/>
+				<text><![CDATA[ID]]></text>
+			</staticText>
+
+			<staticText>
+				<reportElement x="60" y="0" width="150" height="20"/>
+				<text><![CDATA[NOMBRE]]></text>
+			</staticText>
+
+			<staticText>
+				<reportElement x="220" y="0" width="120" height="20"/>
+				<text><![CDATA[CATEGORÍA]]></text>
+			</staticText>
+
+			<staticText>
+				<reportElement x="350" y="0" width="90" height="20"/>
+				<text><![CDATA[PRECIO]]></text>
+			</staticText>
+
+			<staticText>
+				<reportElement x="450" y="0" width="90" height="20"/>
+				<text><![CDATA[STOCK]]></text>
+			</staticText>
+
+		</band>
+	</columnHeader>
+
+	<!-- Datos -->
+	<detail>
+		<band height="20">
+
+			<textField>
+				<reportElement x="0" y="0" width="50" height="20"/>
+				<textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+			</textField>
+
+			<textField>
+				<reportElement x="60" y="0" width="150" height="20"/>
+				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+			</textField>
+
+			<textField>
+				<reportElement x="220" y="0" width="120" height="20"/>
+				<textFieldExpression><![CDATA[$F{categoria}]]></textFieldExpression>
+			</textField>
+
+			<textField>
+				<reportElement x="350" y="0" width="90" height="20"/>
+				<textFieldExpression><![CDATA[$F{precio}]]></textFieldExpression>
+			</textField>
+
+			<textField>
+				<reportElement x="450" y="0" width="90" height="20"/>
+				<textFieldExpression><![CDATA[$F{stock}]]></textFieldExpression>
+			</textField>
+
+		</band>
+	</detail>
+
+	<!-- Pie -->
+	<pageFooter>
+		<band height="20">
+			<staticText>
+				<reportElement x="0" y="0" width="555" height="20"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Valletech - Sistema de Productos]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+
+</jasperReport>
